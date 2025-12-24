@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <title>平安夜快乐，杨曦 🎄</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#0f1b3a; --card:#121a2f; --card2:#0f1730;
+      --text:#eaf0ff; --muted:#b7c3ff; --accent:#ffdf6e; --accent2:#7cf7d4; --danger:#ff6b8b;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      background: radial-gradient(1200px 800px at 70% 10%, #23346e 0%, transparent 55%),
+                  radial-gradient(900px 700px at 15% 25%, #1b5a6f 0%, transparent 55%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{max-width:720px; margin:0 auto; padding:18px 14px 34px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 6px 0;
+      opacity:.95;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      background:rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:13px;
+    }
+    .badge b{color:var(--accent)}
+    .hint{font-size:12px; color:rgba(234,240,255,.75)}
+    .card{
+      margin-top:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero{
+      padding:18px 16px 14px;
+      position:relative;
+    }
+    .title{
+      font-size:22px; line-height:1.2; margin:6px 0 8px;
+      letter-spacing:.5px;
+    }
+    .subtitle{color:rgba(234,240,255,.78); font-size:14px; line-height:1.5; margin:0}
+    .grid{
+      display:grid; grid-template-columns:1fr; gap:12px;
+      padding:12px 14px 16px;
+    }
+    .panel{
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:14px;
+    }
+    .panel h3{margin:0 0 10px; font-size:15px; color:rgba(234,240,255,.9)}
+    .btns{display:flex; flex-wrap:wrap; gap:10px}
+    button{
+      appearance:none; border:0; cursor:pointer;
+      border-radius: 14px;
+      padding:12px 14px;
+      background: rgba(255,255,255,.10);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.14);
+      font-weight:600;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    button:active{transform: translateY(1px) scale(.99)}
+    button.primary{
+      background: linear-gradient(135deg, rgba(255,223,110,.95), rgba(124,247,212,.85));
+      color:#10162d; border-color: rgba(255,255,255,.25);
+    }
+    button.danger{background: rgba(255,107,139,.18); border-color: rgba(255,107,139,.35)}
+    button.small{padding:10px 12px; font-size:13px}
+    .dialog{
+      display:flex; flex-direction:column; gap:10px;
+      min-height: 120px;
+    }
+    .bubble{
+      max-width: 92%;
+      padding:10px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      line-height:1.6; font-size:14px;
+    }
+    .me{align-self:flex-end; background: rgba(124,247,212,.14); border-color: rgba(124,247,212,.26)}
+    .npc{align-self:flex-start; background: rgba(255,223,110,.12); border-color: rgba(255,223,110,.24)}
+    .muted{color:rgba(234,240,255,.75)}
+    .divider{
+      height:1px; background:rgba(255,255,255,.10);
+      margin:10px 0;
+    }
+
+    /* Envelope */
+    .envelopeStage{
+      padding:14px 14px 18px;
+      display:grid; gap:12px;
+    }
+    .envelope{
+      width: 100%;
+      height: 180px;
+      border-radius: 18px;
+      position:relative;
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      user-select:none;
+    }
+    .envInner{
+      width: 260px; height: 150px;
+      position:relative;
+      transform: translateY(6px);
+    }
+    .envBack{
+      position:absolute; inset:0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18,26,47,.95), rgba(15,23,48,.85));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+    }
+    .envFlap{
+      position:absolute; left:0; right:0; top:-2px; height: 76px;
+      background: linear-gradient(180deg, rgba(255,223,110,.88), rgba(255,223,110,.35));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transform: rotateX(0deg);
+      transition: transform .7s cubic-bezier(.2,.9,.2,1);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+    .envFront{
+      position:absolute; left:0; right:0; bottom:0; height: 92px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.12));
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      border-top:0;
+    }
+    .seal{
+      position:absolute; left:50%; top:58%;
+      transform: translate(-50%,-50%);
+      width: 44px; height: 44px; border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.35), rgba(255,107,139,.85));
+      border:1px solid rgba(255,255,255,.18);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800;
+      box-shadow: 0 14px 32px rgba(0,0,0,.35);
+    }
+    .letter{
+      position:absolute; left:14px; right:14px; bottom:18px;
+      height: 120px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.86));
+      color:#121a2f;
+      padding:12px 12px;
+      transform: translateY(40px);
+      opacity:0;
+      transition: transform .7s cubic-bezier(.2,.9,.2,1), opacity .5s ease;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .letter b{color:#1b2a63}
+    .opened .envFlap{transform: rotateX(160deg)}
+    .opened .letter{transform: translateY(-8px); opacity:1}
+    .letter .mini{font-size:12px; opacity:.8; margin-top:6px}
+    .tapTip{
+      text-align:center; font-size:13px; color:rgba(234,240,255,.78);
+    }
+
+    /* Lights */
+    .lights{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .light{
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .light.on{
+      background: radial-gradient(circle at 40% 35%, rgba(255,223,110,.95), rgba(255,223,110,.22));
+      border-color: rgba(255,223,110,.40);
+      box-shadow: 0 0 0 4px rgba(255,223,110,.08), 0 18px 40px rgba(255,223,110,.15);
+    }
+    .light.on:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: conic-gradient(from 0deg, rgba(255,223,110,.0), rgba(255,223,110,.40), rgba(255,223,110,.0));
+      animation: spin 1.6s linear infinite;
+      opacity:.8;
+    }
+    @keyframes spin{to{transform: rotate(360deg)}}
+
+    /* Snow */
+    .snowflake{
+      position:fixed;
+      top:-12px;
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+      pointer-events:none;
+      animation: fall linear forwards;
+      text-shadow: 0 8px 18px rgba(0,0,0,.25);
+      z-index: 2;
+    }
+    @keyframes fall{
+      to{
+        transform: translate(var(--dx), 110vh) rotate(var(--rot));
+        opacity: 0.2;
+      }
+    }
+
+    /* Certificate */
+    .cert{
+      padding:14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(124,247,212,.16), rgba(255,223,110,.12));
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .cert .big{font-size:18px; font-weight:900; letter-spacing:.8px}
+    .cert .line{margin-top:8px; font-size:14px; color:rgba(234,240,255,.85); line-height:1.65}
+    .foot{padding: 0 14px 16px; color:rgba(234,240,255,.65); font-size:12px}
+    input, textarea{
+      width:100%;
+      border-radius: 14px;
+      padding:12px 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:84px; resize: vertical}
+    .row{display:grid; grid-template-columns: 1fr; gap:10px}
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(234,240,255,.95);
+      padding:10px 12px;
+      border-radius: 999px;
+      font-size:13px;
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease;
+    }
+    .toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="badge">🎄 平安夜特别链接：<b id="toName">杨曦</b></div>
+      <div class="hint" id="dateLine"></div>
+    </div>
+
+    <div class="card">
+      <div class="hero">
+        <div class="title">今晚，把“平安”送达给 <span style="color:var(--accent)">杨曦</span> ✨</div>
+        <p class="subtitle">
+          这不是普通祝福：有一封会“打开”的信、一个小小互动任务，以及一张只属于 TA 的平安夜小证书。
+          <span class="muted">（微信里点开就能玩）</span>
+        </p>
+      </div>
+
+      <div class="envelopeStage">
+        <div class="envelope" id="envelope">
+          <div class="envInner" id="envInner">
+            <div class="envBack"></div>
+            <div class="envFlap"></div>
+            <div class="letter" id="letter">
+              <div style="font-weight:900; font-size:14px;">给 <b id="letterTo">杨曦</b>：</div>
+              <div style="margin-top:6px; font-size:13px; line-height:1.55;">
+                今晚的风有点冷，但祝福很暖。请先完成 3 盏“平安灯”，我会把你的心愿封进雪里，送到 TA 的手心。
+              </div>
+              <div class="mini">提示：继续往下，有“小鹿互动剧情” 🦌</div>
+            </div>
+            <div class="envFront"></div>
+            <div class="seal">平</div>
+          </div>
+        </div>
+        <div class="tapTip">👉 点击信封打开（再点一次可合上）</div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>① 互动任务：点亮 3 盏平安灯</h3>
+          <div class="lights" id="lights"></div>
+          <div class="divider"></div>
+          <div class="btns">
+            <button class="small" id="btnReset">重置</button>
+            <button class="small primary" id="btnAuto">我替你点亮✨</button>
+          </div>
+          <div style="margin-top:10px; font-size:13px; color:rgba(234,240,255,.75);" id="lightStatus">
+            进度：0/3（点亮后会解锁小鹿剧情）
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>② 人物互动：小鹿来敲门 🦌</h3>
+          <div class="dialog" id="dialog"></div>
+          <div class="btns" id="choices"></div>
+          <div style="margin-top:10px; font-size:12px; color:rgba(234,240,255,.65);">
+            小提示：你选的回复会改变最后证书上的“平安关键词”。
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>③ 写一句“只给杨曦的”祝福（可生成专属链接）</h3>
+          <div class="row">
+            <textarea id="msg" placeholder="例如：杨曦，愿你这一年的疲惫都在今晚融化，明天醒来只剩好运与被爱。"></textarea>
+            <div class="btns">
+              <button class="primary" id="btnGen">生成专属链接</button>
+              <button id="btnCopy">复制链接</button>
+            </div>
+            <div class="muted" style="font-size:12px; line-height:1.5;">
+              生成后，把链接直接发微信即可；对方点开会看到你写的那句话（不需要登录、不需要下载）。
+            </div>
+            <input id="linkOut" readonly placeholder="这里会出现你的专属链接…" />
+          </div>
+        </div>
+
+        <div class="panel" id="certPanel" style="display:none;">
+          <h3>④ 平安夜小证书（建议截图发给 TA）</h3>
+          <div class="cert">
+            <div class="big">🎖 平安夜·守护证书</div>
+            <div class="line" id="certText"></div>
+          </div>
+          <div class="divider"></div>
+          <div class="btns">
+            <button class="small" id="btnSnow">加点雪花氛围❄️</button>
+            <button class="small danger" id="btnStopSnow">停止雪花</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        如果你想把“杨曦”改成别的名字：把链接后面加上 <span class="muted">?to=名字</span>。例如：<span class="muted">?to=杨曦</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // -------- Helpers --------
+    const $ = (s)=>document.querySelector(s);
+    const toast = (t)=>{
+      const el=$("#toast");
+      el.textContent=t;
+      el.classList.add("show");
+      setTimeout(()=>el.classList.remove("show"), 1600);
+    };
+    const pad2 = (n)=>String(n).padStart(2,"0");
+    const now = new Date();
+    $("#dateLine").textContent = `${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())} · 平安夜模式`;
+
+    // -------- Query params (to/from/msg) --------
+    const qp = new URLSearchParams(location.search);
+    const to = qp.get("to") ? decodeURIComponent(qp.get("to")) : "杨曦";
+    const from = qp.get("from") ? decodeURIComponent(qp.get("from")) : "我";
+    const msgQ = qp.get("msg") ? decodeURIComponent(qp.get("msg")) : "";
+
+    $("#toName").textContent = to;
+    $("#letterTo").textContent = to;
+    if (msgQ) $("#msg").value = msgQ;
+
+    // -------- Envelope --------
+    const envInner = $("#envInner");
+    $("#envelope").addEventListener("click", ()=>{
+      envInner.classList.toggle("opened");
+    });
+
+    // -------- Lights --------
+    const lightsEl = $("#lights");
+    let onCount = 0;
+    const lights = Array.from({length:3}).map((_,i)=>{
+      const d=document.createElement("div");
+      d.className="light";
+      d.innerHTML="🕯️";
+      d.title="点击点亮";
+      d.addEventListener("click", ()=>{
+        if (!d.classList.contains("on")){
+          d.classList.add("on");
+          onCount++;
+          updateLightStatus();
+          if (onCount===3) unlockStory();
+        }
+      });
+      lightsEl.appendChild(d);
+      return d;
+    });
+
+    function updateLightStatus(){
+      $("#lightStatus").textContent = `进度：${onCount}/3（点亮后会解锁小鹿剧情）`;
+    }
+    $("#btnReset").addEventListener("click", ()=>{
+      lights.forEach(l=>l.classList.remove("on"));
+      onCount=0;
+      updateLightStatus();
+      resetStory();
+      $("#certPanel").style.display="none";
+      toast("已重置～");
+    });
+    $("#btnAuto").addEventListener("click", ()=>{
+      lights.forEach((l,idx)=>setTimeout(()=>l.click(), idx*220));
+    });
+
+    // -------- Story (interactive dialogue) --------
+    const dialogEl = $("#dialog");
+    const choicesEl = $("#choices");
+    let keyword = "平安";
+    let storyLocked = true;
+
+    const addBubble = (text, who="npc")=>{
+      const b=document.createElement("div");
+      b.className="bubble " + (who==="me" ? "me":"npc");
+      b.textContent=text;
+      dialogEl.appendChild(b);
+      dialogEl.scrollTop = dialogEl.scrollHeight;
+    };
+
+    function setChoices(arr){
+      choicesEl.innerHTML="";
+      arr.forEach(({text, action, type})=>{
+        const btn=document.createElement("button");
+        btn.textContent=text;
+        if (type==="primary") btn.classList.add("primary");
+        if (type==="danger") btn.classList.add("danger");
+        btn.addEventListener("click", action);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function resetStory(){
+      dialogEl.innerHTML="";
+      choicesEl.innerHTML="";
+      storyLocked = true;
+      keyword = "平安";
+      addBubble("（小鹿还没来。先点亮 3 盏平安灯，我才敢敲门。）","npc");
+      setChoices([
+        {text:"我去点灯🕯️", type:"primary", action:()=>toast("点亮上面的 3 盏灯～")}
+      ]);
+    }
+
+    function unlockStory(){
+      if (!storyLocked) return;
+      storyLocked = false;
+      dialogEl.innerHTML="";
+      addBubble("叮咚——有人敲门。","npc");
+      addBubble("🦌：你好！我是今晚的“平安快递员”。我只负责把祝福送到一个人手里："+to+"。","npc");
+      setChoices([
+        {text:"请你转告：我希望TA今年少点辛苦", type:"primary", action:()=>{
+          addBubble("我希望TA今年少点辛苦。","me");
+          addBubble("🦌：收到！那我给这份祝福加一颗“温柔”。你想再加哪一种？","npc");
+          setChoices([
+            {text:"好运", action:()=>pickKeyword("好运")},
+            {text:"健康", action:()=>pickKeyword("健康")},
+            {text:"被爱", type:"primary", action:()=>pickKeyword("被爱")}
+          ]);
+        }},
+        {text:"我想给TA一个小惊喜：让祝福更有仪式感", action:()=>{
+          addBubble("我想给TA一个小惊喜，让祝福更有仪式感。","me");
+          addBubble("🦌：明白！那我给你三种“仪式感咒语”，你选一个我就盖章。","npc");
+          setChoices([
+            {text:"“今晚一切都刚刚好”", action:()=>pickKeyword("刚刚好")},
+            {text:"“明天醒来会更幸运”", type:"primary", action:()=>pickKeyword("更幸运")},
+            {text:"“愿你被世界温柔对待”", action:()=>pickKeyword("温柔")}
+          ]);
+        }},
+        {text:"我有点笨…你帮我说一句最真诚的", action:()=>{
+          addBubble("我有点笨…你帮我说一句最真诚的。","me");
+          addBubble("🦌：那我替你说——“"+to+"，愿你这一晚睡得安稳，醒来依旧热爱生活。” 你想把关键词定成？","npc");
+          setChoices([
+            {text:"安稳", type:"primary", action:()=>pickKeyword("安稳")},
+            {text:"热爱", action:()=>pickKeyword("热爱")},
+            {text:"心安", action:()=>pickKeyword("心安")}
+          ]);
+        }},
+      ]);
+    }
+
+    function pickKeyword(k){
+      keyword = k;
+      addBubble("我选："+k+"。","me");
+      addBubble("🦌：好！我现在就把这份祝福打包，放进雪里。最后一步：写一句你自己的话（下面第③步），然后生成专属链接发给TA。","npc");
+      setChoices([
+        {text:"我这就去写✍️", type:"primary", action:()=>{
+          toast("往下滑到第③步写一句祝福～");
+          document.getElementById("msg").focus();
+        }},
+        {text:"直接生成证书", action:()=>{
+          genCert();
+          toast("证书已生成，建议截图发给TA～");
+        }}
+      ]);
+    }
+
+    // init story
+    resetStory();
+
+    // -------- Generate link --------
+    function baseURL(){
+      // Works after you deploy. Locally may show file://
+      return location.origin + location.pathname;
+    }
+    function makeLink(){
+      const m = $("#msg").value.trim();
+      const params = new URLSearchParams();
+      params.set("to", to);
+      params.set("from", from);
+      if (m) params.set("msg", m);
+      params.set("k", keyword);
+      return baseURL() + "?" + params.toString();
+    }
+
+    $("#btnGen").addEventListener("click", ()=>{
+      const link = makeLink();
+      $("#linkOut").value = link;
+      genCert();
+      toast("专属链接已生成～复制后发微信即可");
+    });
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("已复制到剪贴板✅");
+      }catch(e){
+        // fallback
+        prompt("复制下面这段链接（长按全选复制）：", text);
+      }
+    }
+
+    $("#btnCopy").addEventListener("click", ()=>{
+      const v = $("#linkOut").value || makeLink();
+      $("#linkOut").value = v;
+      copyText(v);
+    });
+
+    // -------- Certificate --------
+    function genCert(){
+      const k = qp.get("k") ? decodeURIComponent(qp.get("k")) : (qp.get("k")===null ? keyword : keyword);
+      const m = $("#msg").value.trim() || msgQ || "愿你平安喜乐，万事胜意。";
+      const when = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+      const text =
+        `兹证明：在 ${when} 的平安夜，${from} 把“${k}”作为关键词，`+
+        `亲手点亮三盏平安灯，并将如下祝福送达给 ${to}：\n`+
+        `“${m}”\n`+
+        `——愿你今晚心安，明天更幸运。`;
+      $("#certText").textContent = text;
+      $("#certPanel").style.display="block";
+    }
+
+    // -------- Snow effect --------
+    let snowTimer = null;
+    function spawnSnow(){
+      const s = document.createElement("div");
+      s.className="snowflake";
+      s.textContent = ["❄️","✦","✧","❅"][Math.floor(Math.random()*4)];
+      const left = Math.random()*100;
+      const duration = 5 + Math.random()*5;
+      const size = 12 + Math.random()*10;
+      const dx = (Math.random()*2-1) * 120 + "px";
+      const rot = (Math.random()*2-1) * 540 + "deg";
+      s.style.left = left + "vw";
+      s.style.fontSize = size + "px";
+      s.style.animationDuration = duration + "s";
+      s.style.setProperty("--dx", dx);
+      s.style.setProperty("--rot", rot);
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), duration*1000);
+    }
+    function startSnow(){
+      if (snowTimer) return;
+      snowTimer = setInterval(spawnSnow, 220);
+      toast("雪花已开启❄️");
+    }
+    function stopSnow(){
+      if (!snowTimer) return;
+      clearInterval(snowTimer);
+      snowTimer = null;
+      toast("雪花已停止");
+    }
+    $("#btnSnow").addEventListener("click", startSnow);
+    $("#btnStopSnow").addEventListener("click", stopSnow);
+
+    // -------- If opened with k param, restore keyword; if msg exists, auto cert after lights? --------
+    if (qp.get("k")) keyword = decodeURIComponent(qp.get("k"));
+    if (msgQ) {
+      // if someone opens a shared link, make it feel complete:
+      envInner.classList.add("opened");
+      // encourage interaction but don't force
+    }
+  </script>
+</body>
+</html>
